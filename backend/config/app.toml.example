@@ -1,0 +1,43 @@
+# ==========================================
+#  ChatBI 应用配置（示例）
+#  复制此文件为 app.toml 并填入真实配置
+#  cp app.toml.example app.toml
+# ==========================================
+
+debug = true
+host = "0.0.0.0"
+port = 8000
+database_url = "sqlite+aiosqlite:///./chatbi.db"
+cors_origins = ["http://localhost:5173"]
+jwt_secret = "chatbi-secret-key-change-me-in-production"
+upload_dir = "uploads"
+max_file_size = 20971520
+
+# ==========================================
+#  模型配置
+# ==========================================
+
+# ------------------------------------------
+#  DeepSeek — 意图识别 / 通用对话问答
+#  获取 API Key: https://platform.deepseek.com/api_keys
+# ------------------------------------------
+deepseek_api_key = ""
+deepseek_base_url = "https://api.deepseek.com/v1"
+deepseek_model = "deepseek-chat"
+
+# ------------------------------------------
+#  Qwen (通义千问) — 上传文件数据分析
+#  通过阿里云百炼 DashScope API 调用，兼容 OpenAI 接口
+#  获取 API Key: https://help.aliyun.com/zh/model-studio/get-api-key
+# ------------------------------------------
+qwen_api_key = ""
+qwen_base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+qwen_model = "qwen-plus"
+
+# ------------------------------------------
+#  Embedding 向量模型 — 文本向量化（预留）
+#  使用 Qwen text-embedding-v4
+# ------------------------------------------
+embedding_api_key = ""
+embedding_base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+embedding_model = "text-embedding-v4"
